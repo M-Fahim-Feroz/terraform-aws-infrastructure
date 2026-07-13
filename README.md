@@ -92,7 +92,7 @@ The infrastructure follows a standard web application layout across multiple Ava
 * `environments/dev/` contains the development environment configuration.
 * `modules/` contains reusable Terraform modules.
 * `docs/` contains supporting documentation and screenshots.
-* `.github/workflows/` is reserved for planned CI/CD workflows.
+* `.github/workflows/` contains the GitHub Actions CI/CD workflows.
 
 ## Terraform State Management
 
@@ -257,7 +257,7 @@ Planned monitoring work includes:
 ### Future Security Improvements
 
 **1. GitHub OIDC Migration**
-To further enhance supply chain security, the CI/CD pipeline should be migrated from static, long-lived AWS IAM Access Keys to GitHub Actions OIDC (OpenID Connect). This would involve:
+The current CI/CD workflow relies on static, long-lived AWS IAM Access Keys stored as GitHub Secrets. To further enhance supply chain security, the pipeline should be migrated to GitHub Actions OIDC (OpenID Connect) for keyless authentication. This would involve:
 - Creating a GitHub Actions OIDC provider in AWS.
 - Provisioning an IAM role with least privilege bound to this repository.
 - Using `aws-actions/configure-aws-credentials` with `role-to-assume`.
@@ -291,16 +291,3 @@ This project helped reinforce several Terraform and AWS infrastructure concepts:
 * Using security groups to separate infrastructure tiers
 * Using IAM roles and instance profiles instead of hardcoded credentials
 * Cleaning up AWS resources after testing to control cost
-
----
-
-## Suggested Release
-
-- **Suggested first release:** 1.0.0
-- **Title:** Initial Production Release
-- **Release notes:**
-  - Implemented full CI/CD pipeline automation
-  - Added security scanning and linting gates
-  - Containerized components with multi-stage Docker builds
-  - Established Infrastructure-as-Code definitions
-  - Configured remote state management and backend tracking
